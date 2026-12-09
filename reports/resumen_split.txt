@@ -1,0 +1,2 @@
+Entrenamiento: 8,000 registros | Clase 0: 6,975 (87.19%) | Clase 1: 1,025 (12.81%)
+Prueba: 2,000 registros | Clase 0: 1,744 (87.20%) | Clase 1: 256 (12.80%)

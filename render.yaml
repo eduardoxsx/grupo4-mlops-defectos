@@ -1,0 +1,9 @@
+# Blueprint de Render: despliega la API + FrontEnd desde el Dockerfile.
+services:
+  - type: web
+    name: grupo4-defectos-mlops
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    autoDeploy: true

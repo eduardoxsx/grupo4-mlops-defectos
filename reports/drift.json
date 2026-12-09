@@ -1,0 +1,70 @@
+{
+  "fecha": "2026-12-09T19:03:13.465433+00:00",
+  "umbrales": {
+    "revisar": 0.1,
+    "drift_significativo": 0.25
+  },
+  "lote_inferencia": {
+    "filas_referencia": 8000,
+    "filas_actuales": 2000,
+    "psi_maximo": 0.008563,
+    "estado_general": "estable",
+    "requiere_reentrenamiento": false,
+    "variables": {
+      "temperatura_c": {
+        "tipo": "numerica",
+        "psi": 0.001769,
+        "estado": "estable"
+      },
+      "presion_bar": {
+        "tipo": "numerica",
+        "psi": 0.006567,
+        "estado": "estable"
+      },
+      "velocidad_unidades_h": {
+        "tipo": "numerica",
+        "psi": 0.008563,
+        "estado": "estable"
+      },
+      "humedad_pct": {
+        "tipo": "numerica",
+        "psi": 0.004716,
+        "estado": "estable"
+      },
+      "vibracion_mm_s": {
+        "tipo": "numerica",
+        "psi": 0.002098,
+        "estado": "estable"
+      },
+      "horas_operacion_maquina": {
+        "tipo": "numerica",
+        "psi": 0.004931,
+        "estado": "estable"
+      },
+      "dias_desde_mantenimiento": {
+        "tipo": "numerica",
+        "psi": 0.004509,
+        "estado": "estable"
+      },
+      "linea_produccion": {
+        "tipo": "categorica",
+        "psi": 0.000793,
+        "estado": "estable"
+      },
+      "turno": {
+        "tipo": "categorica",
+        "psi": 0.000349,
+        "estado": "estable"
+      },
+      "experiencia_operador": {
+        "tipo": "categorica",
+        "psi": 0.000359,
+        "estado": "estable"
+      }
+    }
+  },
+  "produccion_api": {
+    "nota": "Aún no hay suficientes predicciones registradas por la API (mínimo 30).",
+    "registros": 0
+  }
+}

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Grupo 4 · Predicción de productos defectuosos</title>
+  <link rel="icon" href="/static/logo-uma.png">
+  <link rel="stylesheet" href="/static/styles.css?v=2">
+</head>
+<body>
+
+  <header class="barra">
+    <a class="marca" href="/" aria-label="Universidad Modular Abierta">
+      <img src="/static/logo-uma.png" alt="Logo de la Universidad Modular Abierta" width="64" height="64">
+    </a>
+    <div class="barra-texto">
+      <p class="sobretitulo">Universidad Modular Abierta · MLOps y Producción</p>
+      <h1>Predicción de productos defectuosos</h1>
+    </div>
+    <div class="estado" id="estado" role="status">
+      <span class="punto"></span>
+      <span id="estado-texto">Conectando…</span>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="rejilla">
+
+      <form class="tarjeta" id="formulario" novalidate>
+        <div class="tarjeta-cabecera">
+          <h2>Datos del lote de producción</h2>
+          <button type="button" class="boton-secundario" id="btn-ejemplo">Cargar ejemplo</button>
+        </div>
+
+        <fieldset>
+          <legend>Contexto</legend>
+          <div class="campos tres">
+            <label>Línea de producción
+              <select name="linea_produccion" required></select>
+            </label>
+            <label>Turno
+              <select name="turno" required></select>
+            </label>
+            <label>Experiencia del operador
+              <select name="experiencia_operador" required></select>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Condiciones del proceso</legend>
+          <div class="campos dos">
+            <label>Temperatura <span class="unidad">°C</span>
+              <input type="number" name="temperatura_c" step="0.1" required>
+            </label>
+            <label>Presión <span class="unidad">bar</span>
+              <input type="number" name="presion_bar" step="0.01" required>
+            </label>
+            <label>Velocidad <span class="unidad">unidades/h</span>
+              <input type="number" name="velocidad_unidades_h" step="0.1" required>
+            </label>
+            <label>Humedad <span class="unidad">%</span>
+              <input type="number" name="humedad_pct" step="0.1" required>
+            </label>
+            <label>Vibración <span class="unidad">mm/s</span>
+              <input type="number" name="vibracion_mm_s" step="0.01" required>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Estado de la máquina</legend>
+          <div class="campos dos">
+            <label>Horas de operación <span class="unidad">h</span>
+              <input type="number" name="horas_operacion_maquina" step="1" required>
+            </label>
+            <label>Días desde el último mantenimiento <span class="unidad">días</span>
+              <input type="number" name="dias_desde_mantenimiento" step="1" required>
+            </label>
+          </div>
+        </fieldset>
+
+        <p class="error" id="error" role="alert" hidden></p>
+
+        <button type="submit" class="boton-principal" id="btn-predecir">Predecir</button>
+      </form>
+
+      <aside class="tarjeta resultado" id="resultado" aria-live="polite">
+        <h2>Resultado</h2>
+
+        <div id="resultado-vacio" class="vacio">
+          <p>Complete los datos del lote y presione <strong>Predecir</strong> para ver si el producto saldría conforme o defectuoso.</p>
+        </div>
+
+        <div id="resultado-datos" hidden>
+          <p class="veredicto" id="veredicto"></p>
+          <p class="probabilidad"><span id="prob-valor"></span> de probabilidad de defecto</p>
+
+          <div class="medidor" aria-hidden="true">
+            <div class="medidor-relleno" id="medidor-relleno"></div>
+            <div class="medidor-umbral" id="medidor-umbral"><span>umbral</span></div>
+          </div>
+          <div class="medidor-escala" aria-hidden="true"><span>0%</span><span>50%</span><span>100%</span></div>
+
+          <p class="recomendacion" id="recomendacion"></p>
+
+          <dl class="detalle">
+            <div><dt>Modelo</dt><dd id="det-modelo">—</dd></div>
+            <div><dt>Versión</dt><dd id="det-version">—</dd></div>
+            <div><dt>Umbral de decisión</dt><dd id="det-umbral">—</dd></div>
+          </dl>
+        </div>
+      </aside>
+
+    </section>
+
+    <section class="tarjeta">
+      <h2>Desempeño del modelo en servicio</h2>
+      <p class="nota" id="modelo-descripcion">Cargando métricas…</p>
+      <div class="metricas" id="metricas"></div>
+
+      <details>
+        <summary>Comparación de los 10 experimentos</summary>
+        <div class="tabla-contenedor">
+          <table id="tabla-comparacion">
+            <thead>
+              <tr>
+                <th>Modelo</th><th>Tratamiento</th><th>Accuracy</th><th>Precision</th>
+                <th>Recall</th><th>F1</th><th>ROC-AUC</th><th>PR-AUC</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </details>
+    </section>
+
+    <section class="tarjeta">
+      <h2>Monitoreo de drift (PSI)</h2>
+      <p class="nota" id="drift-descripcion">Cargando reporte…</p>
+      <div class="tabla-contenedor">
+        <table id="tabla-drift" hidden>
+          <thead>
+            <tr><th>Variable</th><th>Tipo</th><th>PSI</th><th>Estado</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="nota pequena">PSI &lt; 0.10 estable · 0.10 a 0.25 revisar · &gt; 0.25 drift significativo.</p>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>Grupo 4 · Proyecto MLOps · Universidad Modular Abierta</p>
+    <nav>
+      <a href="/docs">Documentación de la API</a>
+      <a href="/health">Estado del servicio</a>
+    </nav>
+  </footer>
+
+  <script src="/static/app.js?v=2"></script>
+</body>
+</html>

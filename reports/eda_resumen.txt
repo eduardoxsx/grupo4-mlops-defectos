@@ -1,0 +1,80 @@
+================================================================================
+ANÁLISIS EXPLORATORIO DE DATOS
+================================================================================
+Dimensiones: 10,000 filas x 11 columnas
+
+Primeros registros:
+  linea_produccion  turno  temperatura_c  presion_bar  velocidad_unidades_h  humedad_pct  vibracion_mm_s  horas_operacion_maquina  dias_desde_mantenimiento experiencia_operador  producto_defectuoso
+0               L3  Tarde           71.8         5.13                 127.9         59.1            1.53                     1344                       106           Intermedio                    1
+1               L2  Tarde           87.9         5.54                 145.0         44.9            1.43                     1262                       127                Nuevo                    0
+2               L3  Noche           74.6         5.57                 131.9         62.4            2.98                     3351                       165        Experimentado                    1
+3               L4  Tarde           74.2         5.13                 115.6         60.3            1.69                     2389                       136        Experimentado                    0
+4               L2  Noche           66.6         6.12                  83.6         52.3            2.05                     1453                        88        Experimentado                    0
+
+Tipos de datos:
+linea_produccion             object
+turno                        object
+temperatura_c               float64
+presion_bar                 float64
+velocidad_unidades_h        float64
+humedad_pct                 float64
+vibracion_mm_s              float64
+horas_operacion_maquina       int64
+dias_desde_mantenimiento      int64
+experiencia_operador         object
+producto_defectuoso           int64
+
+Valores nulos por columna:
+linea_produccion            0
+turno                       0
+temperatura_c               0
+presion_bar                 0
+velocidad_unidades_h        0
+humedad_pct                 0
+vibracion_mm_s              0
+horas_operacion_maquina     0
+dias_desde_mantenimiento    0
+experiencia_operador        0
+producto_defectuoso         0
+
+Registros duplicados: 0
+
+Estadísticas descriptivas (variables numéricas):
+                            count       mean        std   min     25%     50%      75%      max
+temperatura_c             10000.0    71.9646     7.0221  47.7   67.20    72.0    76.70   103.20
+presion_bar               10000.0     4.9872     0.8033   2.0    4.45     5.0     5.54     8.11
+velocidad_unidades_h      10000.0   120.0321    17.8368  60.0  108.10   120.0   132.10   190.00
+humedad_pct               10000.0    47.6736    12.1155  15.0   39.50    47.6    56.00    90.00
+vibracion_mm_s            10000.0     2.2035     0.7043   0.2    1.73     2.2     2.67     4.66
+horas_operacion_maquina   10000.0  1809.0882  1265.3801   8.0  884.75  1518.0  2434.25  8000.00
+dias_desde_mantenimiento  10000.0    93.7369    51.9272   1.0   49.00    95.0   138.00   195.00
+
+Distribución de la variable objetivo:
+  Clase 0: 8,719 (87.19%)
+  Clase 1: 1,281 (12.81%)
+
+Valores únicos de variables categóricas:
+  linea_produccion: ['L1', 'L2', 'L3', 'L4']
+  turno: ['Manana', 'Noche', 'Tarde']
+  experiencia_operador: ['Experimentado', 'Intermedio', 'Nuevo']
+
+Tasa de productos defectuosos por variable categórica:
+  linea_produccion = L4: 15.03%
+  linea_produccion = L1: 12.18%
+  linea_produccion = L3: 12.07%
+  linea_produccion = L2: 12.00%
+  turno = Noche: 14.58%
+  turno = Tarde: 12.56%
+  turno = Manana: 11.92%
+  experiencia_operador = Nuevo: 17.75%
+  experiencia_operador = Experimentado: 11.74%
+  experiencia_operador = Intermedio: 11.32%
+
+Correlación de variables numéricas con el objetivo:
+dias_desde_mantenimiento    0.2071
+vibracion_mm_s              0.1395
+velocidad_unidades_h        0.1218
+temperatura_c               0.1214
+horas_operacion_maquina     0.0957
+humedad_pct                 0.0858
+presion_bar                 0.0784

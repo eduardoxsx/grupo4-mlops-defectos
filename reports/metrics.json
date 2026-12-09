@@ -1,0 +1,16 @@
+{
+  "modelo": "Logistic Regression",
+  "tratamiento": "SMOTENC",
+  "version": "1.0.0",
+  "umbral": 0.5,
+  "fecha_entrenamiento": "2026-12-09T19:02:34.484564+00:00",
+  "accuracy": 0.7075,
+  "precision": 0.2626,
+  "recall": 0.7109,
+  "f1": 0.3836,
+  "roc_auc": 0.7726,
+  "pr_auc": 0.3635,
+  "filas_train": 8000,
+  "filas_test": 2000,
+  "artefacto": "model.joblib"
+}

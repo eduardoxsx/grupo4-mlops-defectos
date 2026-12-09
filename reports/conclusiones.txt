@@ -1,0 +1,28 @@
+================================================================================
+CONCLUSIONES DEL PROYECTO - GRUPO 4
+================================================================================
+
+Mejores experimentos por métrica:
+  - Mejor Accuracy: Logistic Regression con tratamiento Ninguno (0.8735)
+  - Mejor Precision: SVM con tratamiento Ninguno (0.7500)
+  - Mejor Recall: Logistic Regression con tratamiento SMOTENC (0.7109)
+  - Mejor F1-Score: Logistic Regression con tratamiento SMOTENC (0.3836)
+  - Mejor ROC-AUC: Logistic Regression con tratamiento Ninguno (0.7731)
+  - Mejor PR-AUC: Logistic Regression con tratamiento Ninguno (0.3670)
+
+Modelo recomendado según F1-Score (desempate por Recall y PR-AUC): Logistic Regression con tratamiento SMOTENC.
+  Accuracy=0.7075, Precision=0.2626, Recall=0.7109, F1-Score=0.3836, ROC-AUC=0.7726, PR-AUC=0.3635.
+
+Efecto de SMOTENC por algoritmo:
+  - KNN: Delta_Accuracy=-0.2225, Delta_Precision=-0.1802, Delta_Recall=+0.5391, Delta_F1-Score=+0.1772, Delta_ROC-AUC=+0.0586, Delta_PR-AUC=+0.0156
+  - Logistic Regression: Delta_Accuracy=-0.1660, Delta_Precision=-0.2680, Delta_Recall=+0.6094, Delta_F1-Score=+0.2131, Delta_ROC-AUC=-0.0006, Delta_PR-AUC=-0.0035
+  - Decision Tree: Delta_Accuracy=-0.2070, Delta_Precision=-0.1026, Delta_Recall=+0.5430, Delta_F1-Score=+0.1852, Delta_ROC-AUC=+0.0186, Delta_PR-AUC=+0.0026
+  - Random Forest: Delta_Accuracy=-0.1300, Delta_Precision=-0.2890, Delta_Recall=+0.4180, Delta_F1-Score=+0.2397, Delta_ROC-AUC=-0.0230, Delta_PR-AUC=-0.0799
+  - SVM: Delta_Accuracy=-0.1805, Delta_Precision=-0.5191, Delta_Recall=+0.5898, Delta_F1-Score=+0.3106, Delta_ROC-AUC=+0.0382, Delta_PR-AUC=-0.0535
+
+SMOTENC mejoró el F1-Score en 5 de 5 algoritmos y el Recall en 5 de 5 algoritmos.
+
+Interpretación para el contexto industrial:
+  La clase positiva es el producto defectuoso (clase 1). Por ello, el Recall indica qué proporción de defectos se detecta y la Precision indica cuántas alertas son realmente defectos. El F1-Score equilibra ambas.
+  Accuracy no es suficiente: con aproximadamente 87.19% de productos conformes, un modelo que siempre prediga 'conforme' tendría una Accuracy alta pero un Recall de 0 para los defectuosos.
+  Para una implementación real se recomienda priorizar el Recall y el F1-Score de la clase defectuosa, revisando además la Precision para controlar el costo de las falsas alarmas.

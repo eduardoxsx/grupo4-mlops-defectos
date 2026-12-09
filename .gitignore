@@ -1,0 +1,13 @@
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+.env.*
+.vscode/
+.idea/
+.DS_Store
+reports/monitoring/
+~$*
+.claude/
